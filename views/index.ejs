@@ -1,0 +1,71 @@
+<%- include('partials/header.ejs') -%>
+
+<div class="box" id="heading">
+  <h1><%= listTitle %></h1>
+</div>
+
+<div class="box">
+
+  <% for(let item of listItems) { %>
+
+    <div class="item">
+
+      <!-- DELETE -->
+      <form action="/delete" method="post">
+        <input
+          type="checkbox"
+          onchange="this.form.submit()"
+          name="deleteItemId"
+          value="<%= item.id %>"
+        >
+      </form>
+
+      <!-- TITLE -->
+      <p id="title<%=item.id%>"><%= item.title %></p>
+
+      <!-- EDIT FORM -->
+      <form class="edit" action="/edit" method="post">
+        <input type="hidden" name="updatedItemId" value="<%= item.id %>">
+
+        <input
+          id="input<%=item.id%>"
+          type="text"
+          name="updatedItemTitle"
+          value="<%= item.title %>"
+          hidden
+        >
+
+        <button id="done<%=item.id%>" type="submit" hidden>✔</button>
+      </form>
+
+      <!-- EDIT BUTTON -->
+      <button onclick="editItem(this)" data-id="<%= item.id %>">✏️</button>
+
+    </div>
+
+  <% } %>
+
+  <!-- ADD -->
+  <form class="item" action="/add" method="post">
+    <input
+      type="text"
+      name="newItem"
+      placeholder="New Item"
+      autocomplete="off"
+    />
+    <button type="submit">+</button>
+  </form>
+
+</div>
+
+<script>
+  function editItem(el) {
+    const id = el.getAttribute("data-id");
+
+    document.getElementById("title" + id).style.display = "none";
+    document.getElementById("input" + id).removeAttribute("hidden");
+    document.getElementById("done" + id).removeAttribute("hidden");
+  }
+</script>
+
+<%- include('partials/footer.ejs') -%>
